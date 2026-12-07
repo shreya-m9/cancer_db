@@ -45,9 +45,12 @@ def case_stats(conn: Connection, f: CaseFilters, p: StatsParams) -> tuple[int, l
     query = apply_case_filters(query.select_from(case_tables()), f)
     query = query.group_by(*group_cols)
 
-    sort_expr = metrics.get(p.sort, cases)  # sort=rate without rate_cancer falls back to cases
-    sort_expr = sort_expr.desc() if p.order == "desc" else sort_expr.asc()
-    query = query.order_by(sort_expr, *group_cols).limit(p.limit)
+    if p.sort == "group":
+        sort_exprs = group_cols                     # e.g. years in order
+    else:
+        sort_exprs = [metrics.get(p.sort, cases)]   # sort=rate without rate_cancer falls back to cases
+    sort_exprs = [e.desc() if p.order == "desc" else e.asc() for e in sort_exprs]
+    query = query.order_by(*sort_exprs, *group_cols).limit(p.limit)
 
     total_query = apply_case_filters(select(func.count()).select_from(case_tables()), f)
     total = conn.execute(total_query).scalar_one()
