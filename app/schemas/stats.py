@@ -8,7 +8,8 @@ GroupBy = Literal[
     "region", "country", "occupation", "industry", "cancer",
     "sex", "year", "stage", "aqi_level",
 ]
-SortBy = Literal["cases", "patients", "share", "avg_age", "avg_stage", "rate"]
+# "group" sorts by the group values themselves (e.g. year order, for line charts).
+SortBy = Literal["cases", "patients", "share", "avg_age", "avg_stage", "rate", "group"]
 
 
 class StatsParams(BaseModel):

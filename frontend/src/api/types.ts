@@ -18,11 +18,7 @@ export interface CaseFilters {
   year_to?: number;
 }
 
-export interface Pagination {
-  limit?: number;
-  offset?: number;
-}
-
+/** The shape /cases and /genes return; useInfiniteList reads it for you. */
 export interface Paged<T> {
   total: number;
   limit: number;
@@ -64,7 +60,8 @@ export type GroupBy =
   | 'region' | 'country' | 'occupation' | 'industry' | 'cancer'
   | 'sex' | 'year' | 'stage' | 'aqi_level';
 
-export type SortBy = 'cases' | 'patients' | 'share' | 'avg_age' | 'avg_stage' | 'rate';
+/** 'group' sorts by the group values themselves (e.g. years in order). */
+export type SortBy = 'cases' | 'patients' | 'share' | 'avg_age' | 'avg_stage' | 'rate' | 'group';
 
 export interface StatsParams {
   group_by: GroupBy[];
