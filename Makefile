@@ -11,7 +11,7 @@ COMPOSE := docker compose
 MYSQL   := $(COMPOSE) exec -e MYSQL_PWD db mysql -uroot
 
 .DEFAULT_GOAL := help
-.PHONY: help up down reset shell queries logs status
+.PHONY: help up down reset shell queries logs status install api
 
 help: ## Show this help
 	@grep -hE '^[a-z_-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-8s %s\n", $$1, $$2}'
@@ -37,3 +37,10 @@ logs: ## Follow the database logs
 
 status: ## Show container status
 	$(COMPOSE) ps
+
+install: ## Create .venv and install the API's Python dependencies
+	python3 -m venv .venv
+	.venv/bin/pip install -r requirements.txt
+
+api: ## Run the API with auto-reload at http://localhost:8000/docs
+	.venv/bin/uvicorn app.main:app --reload
