@@ -1,0 +1,20 @@
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+}
+
+.critical {
+  background: var(--critical-wash);
+  color: var(--critical);
+}
+
+.warning {
+  background: var(--warning-wash);
+  color: var(--warning-text);
+}

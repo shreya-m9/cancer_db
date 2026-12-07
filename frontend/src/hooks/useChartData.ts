@@ -1,6 +1,14 @@
+import type { StatsRow } from '../api/types';
 import type { ChartConfig } from '../charts/chartConfig';
 import { useFilters } from './useFilters';
 import { useStats } from './useStats';
+
+/** One drawable point: a readable label, the chosen metric's value, and the full stats row (for tooltips). */
+export interface ChartPoint {
+  label: string;
+  value: number;
+  row: StatsRow;
+}
 
 /**
  * Fetches the data for one user-built chart.
@@ -28,7 +36,7 @@ export function useChartData(chart: ChartConfig) {
   return {
     ...result,
     /** Chart-ready points: a readable label per group, and the chosen metric's value. */
-    points: (result.data?.items ?? []).map((row) => ({
+    points: (result.data?.items ?? []).map((row): ChartPoint => ({
       label: chart.groupBy.map((g) => row.group[g]).join(' · '),
       value: row[chart.metric] ?? 0,
       row, // the full stats row, for tooltips

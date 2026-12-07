@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { ChartsProvider } from './context/ChartsProvider';
 import { FiltersProvider } from './context/FiltersProvider';
-import './index.css';
+import './styles/global.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

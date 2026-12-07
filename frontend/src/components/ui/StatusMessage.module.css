@@ -1,0 +1,12 @@
+.status {
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--critical);
+  background: var(--critical-wash);
+  border-radius: var(--radius-sm);
+}

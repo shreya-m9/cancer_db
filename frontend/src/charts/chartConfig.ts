@@ -1,7 +1,19 @@
 // What a user-built chart is, plus the options and labels the chart builder form needs.
 import type { CaseFilters, GroupBy, StatsRow } from '../api/types';
 
-export type ChartType = 'bar' | 'pie' | 'line' | 'table';
+/**
+ * bar   - ranked horizontal bars (comparing groups)
+ * share - one bar split into parts (part-to-whole; used instead of a pie, whose angles are hard to compare)
+ * line  - change across an ordered field like year
+ * table - the numbers themselves
+ */
+export type ChartType = 'bar' | 'share' | 'line' | 'table';
+
+/** Fields with few enough values (<= 8) for each to get its own distinct color in a share bar. */
+export const SHARE_GROUP_BYS: GroupBy[] = ['region', 'cancer', 'sex', 'stage', 'aqi_level'];
+
+/** Fields with a natural order, where a line makes sense. */
+export const LINE_GROUP_BYS: GroupBy[] = ['year', 'stage'];
 
 /** The number each bar/slice/point shows: one of the numeric columns /api/stats returns. */
 export type Metric = Extract<keyof StatsRow, 'cases' | 'patients' | 'share' | 'avg_age' | 'avg_stage' | 'rate'>;
@@ -42,9 +54,9 @@ export const METRIC_OPTIONS: { value: Metric; label: string }[] = [
 ];
 
 export const CHART_TYPE_OPTIONS: { value: ChartType; label: string }[] = [
-  { value: 'bar', label: 'Bar' },
-  { value: 'pie', label: 'Pie' },
-  { value: 'line', label: 'Line' },
+  { value: 'bar', label: 'Bar: compare groups' },
+  { value: 'share', label: 'Share: parts of a whole' },
+  { value: 'line', label: 'Line: change over time' },
   { value: 'table', label: 'Table' },
 ];
 
@@ -54,7 +66,7 @@ export const CHART_TYPE_OPTIONS: { value: ChartType; label: string }[] = [
 export function newChart(overrides: Partial<ChartConfig> = {}): ChartConfig {
   return {
     id: crypto.randomUUID(),
-    title: 'New chart',
+    title: '', // empty means use autoTitle()
     type: 'bar',
     groupBy: ['region'],
     metric: 'cases',
@@ -68,14 +80,19 @@ export function newChart(overrides: Partial<ChartConfig> = {}): ChartConfig {
 /** Reasons a chart can't be drawn as configured; empty means it's fine. Show these in the form. */
 export function chartProblems(c: ChartConfig): string[] {
   const problems: string[] = [];
-  if (!c.title.trim()) problems.push('Give the chart a title.');
   if (c.groupBy.length < 1 || c.groupBy.length > 3) problems.push('Group by 1 to 3 fields.');
   if (new Set(c.groupBy).size !== c.groupBy.length) problems.push('Each group-by field can only be used once.');
   if (c.metric === 'rate' && !c.rateCancer?.length) problems.push('Pick which cancer to show the rate of.');
-  if (c.type === 'pie' && c.groupBy.length > 1) problems.push('Pie charts can only group by one field.');
-  if (c.type === 'pie' && c.metric !== 'cases' && c.metric !== 'patients' && c.metric !== 'share')
-    problems.push('Pie charts need a count (cases, patients or share), since slices must add up to a whole.');
-  if (c.type === 'line' && c.groupBy.length > 1) problems.push('Line charts can only group by one field.');
+  if (c.type === 'share') {
+    if (c.groupBy.length > 1 || !SHARE_GROUP_BYS.includes(c.groupBy[0]))
+      problems.push('Share charts work for one field with few values: region, cancer type, sex, stage or pollution level.');
+    if (!['cases', 'patients'].includes(c.metric))
+      problems.push('Share charts need a count (cases or patients), since the parts must add up to a whole.');
+  }
+  if (c.type === 'line') {
+    if (c.groupBy.length > 1 || !LINE_GROUP_BYS.includes(c.groupBy[0]))
+      problems.push('Line charts need one ordered field: diagnosis year or cancer stage.');
+  }
   if (c.limit < 1 || c.limit > 500) problems.push('Show between 1 and 500 groups.');
   return problems;
 }
@@ -84,8 +101,17 @@ export function chartProblems(c: ChartConfig): string[] {
 export function defaultCharts(): ChartConfig[] {
   return [
     newChart({ title: 'Cases by region', groupBy: ['region'] }),
-    newChart({ title: 'Cancer types', type: 'pie', groupBy: ['cancer'] }),
+    newChart({ title: 'Cancer types', type: 'share', groupBy: ['cancer'] }),
     newChart({ title: 'Cases over time', type: 'line', groupBy: ['year'], limit: 50 }),
     newChart({ title: 'Lung cancer rate by occupation', groupBy: ['occupation'], metric: 'rate', rateCancer: ['Lung'] }),
   ];
+}
+
+/** A title describing the chart's settings, used when the user doesn't type one. */
+export function autoTitle(c: Pick<ChartConfig, 'metric' | 'groupBy' | 'rateCancer'>): string {
+  const metric = c.metric === 'rate' && c.rateCancer?.length
+    ? `${c.rateCancer.join(' / ')} rate`
+    : METRIC_OPTIONS.find((m) => m.value === c.metric)?.label ?? c.metric;
+  const groups = c.groupBy.map((g) => GROUP_BY_OPTIONS.find((o) => o.value === g)?.label.toLowerCase() ?? g);
+  return `${metric} by ${groups.join(' and ')}`;
 }

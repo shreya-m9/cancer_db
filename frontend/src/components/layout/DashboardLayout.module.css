@@ -1,0 +1,40 @@
+.page {
+  min-height: 100vh;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+/* Two columns: data panels (left) and charts (right) */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* Narrow screens: stack, with charts first */
+@media (max-width: 1100px) {
+  .main {
+    padding: var(--space-4);
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .right {
+    order: -1;
+  }
+}

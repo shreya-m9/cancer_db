@@ -1,0 +1,106 @@
+/*
+ * Design tokens: every color, size and font the app uses, in one place.
+ * Components reference these (var(--surface)), never raw hex, so a theme
+ * change happens here only. Dark mode swaps the values, not the components.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: #f6f6f7;            /* behind everything */
+  --surface: #ffffff;         /* panels, cards, charts */
+  --surface-sunken: #f1f1f3;  /* inputs, table headers, hover washes */
+  --border: rgba(11, 11, 11, 0.1);
+  --border-strong: rgba(11, 11, 11, 0.2);
+
+  /* Text */
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --text-on-accent: #ffffff;
+
+  /* Interactive accent */
+  --accent: #2370cd;
+  --accent-hover: #1b64be;
+  --accent-wash: rgba(35, 112, 205, 0.1);
+  --focus-ring: 0 0 0 3px rgba(37, 125, 224, 0.4);
+
+  /* Status (reserved: never used as a chart series color) */
+  --critical: #dc3c3d;
+  --critical-wash: rgba(220, 60, 61, 0.1);
+  --warning-text: #8a5a00;
+  --warning-wash: rgba(251, 179, 21, 0.18);
+
+  /* Chart chrome */
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+
+  /* Categorical series, in fixed order (validated for color-blind separation) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  /* Space (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --page: #0b0b0b;
+    --surface: #191919;
+    --surface-sunken: #232323;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+
+    --accent: #338ced;
+    --accent-hover: #519ced;
+    --accent-wash: rgba(51, 140, 237, 0.16);
+
+    --critical: #eb6263;
+    --critical-wash: rgba(235, 98, 99, 0.14);
+    --warning-text: #fbb315;
+    --warning-wash: rgba(251, 179, 21, 0.14);
+
+    --chart-grid: #303030;
+    --chart-axis: #474747;
+
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+    --series-8: #eb6263;
+
+    --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
