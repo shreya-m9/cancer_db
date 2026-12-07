@@ -11,10 +11,10 @@ COMPOSE := docker compose
 MYSQL   := $(COMPOSE) exec -e MYSQL_PWD db mysql -uroot
 
 .DEFAULT_GOAL := help
-.PHONY: help up down reset shell queries logs status install api
+.PHONY: help up down reset shell queries logs status install api web-install web
 
 help: ## Show this help
-	@grep -hE '^[a-z_-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-8s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z_-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
 
 up: ## Build and start the database (waits until healthy)
 	$(COMPOSE) up -d --build --wait
@@ -44,3 +44,9 @@ install: ## Create .venv and install the API's Python dependencies
 
 api: ## Run the API with auto-reload at http://localhost:8000/docs
 	.venv/bin/uvicorn app.main:app --reload
+
+web-install: ## Install the frontend's npm packages
+	cd frontend && npm install
+
+web: ## Run the React dev server at http://localhost:5173 (needs 'make api' running)
+	cd frontend && npm run dev
