@@ -5,17 +5,38 @@ CREATE DATABASE IF NOT EXISTS cancer_db;
 USE cancer_db;
 
 CREATE TABLE IF NOT EXISTS country (
-  country_id INT PRIMARY KEY AUTO_INCREMENT,
+  country_id INT PRIMARY KEY,
   country_name VARCHAR(45) NOT NULL,
   country_population BIGINT NOT NULL,
-  country_reigon VARCHAR(45) NOT NULL,
-  aqi DECIMAL NOT NULL);
+  country_region VARCHAR(45) NOT NULL,
+  aqi DECIMAL(5, 1) NOT NULL);
 
-LOAD DATA INFILE '/usr/local/mysql/country_data.csv'
-INTO TABLE country
+-- Stage the raw CSV first, then assign country_id deterministically by name,
+-- so ids do not depend on the row order of the CSV file.
+CREATE TEMPORARY TABLE country_staging (
+  country_name VARCHAR(45) NOT NULL,
+  country_region VARCHAR(45) NOT NULL,
+  aqi DECIMAL(5, 1) NOT NULL,
+  country_population DECIMAL(15, 1) NOT NULL,
+  UNIQUE KEY (country_name));
+
+LOAD DATA LOCAL INFILE 'data/country_data.csv'
+INTO TABLE country_staging
 FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
 IGNORE 1 LINES
-(country_name, country_reigon, aqi, country_population);
+(country_name, country_region, aqi, country_population);
+
+INSERT INTO country (country_id, country_name, country_population, country_region, aqi)
+SELECT
+  ROW_NUMBER() OVER (ORDER BY country_name),
+  country_name,
+  CAST(country_population AS UNSIGNED),
+  country_region,
+  aqi
+FROM country_staging;
+
+DROP TEMPORARY TABLE country_staging;
 
 CREATE TABLE IF NOT EXISTS occupation (
   occupation_id INT PRIMARY KEY,
@@ -157,9 +178,10 @@ CREATE TABLE IF NOT EXISTS gene (
   chromosome INT NOT NULL
 );
 
-LOAD DATA INFILE '/usr/local/mysql/gene_data.csv'
+LOAD DATA LOCAL INFILE 'data/gene_data.csv'
 INTO TABLE gene
 FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
 IGNORE 1 LINES
 (gene_name, chromosome, gene_id);
 
@@ -174,9 +196,10 @@ CREATE TABLE IF NOT EXISTS affected_gene (
   FOREIGN KEY (gene_id)
     REFERENCES gene (gene_id)
 );
-LOAD DATA INFILE '/usr/local/mysql/affected_gene_final.csv'
+LOAD DATA LOCAL INFILE 'data/affected_gene_final.csv'
 INTO TABLE affected_gene
 FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
 IGNORE 1 LINES
 (mutation_type, relationship, cancer_id, gene_id);
 

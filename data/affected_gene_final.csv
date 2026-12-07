@@ -1,0 +1,45 @@
+Variant type,Germline classification,cancer_id,gene_id
+single nucleotide variant,Uncertain significance,7,1
+single nucleotide variant,Uncertain significance,7,2
+single nucleotide variant,Uncertain significance,7,3
+Deletion,Uncertain significance,7,4
+single nucleotide variant,Pathogenic,2,5
+single nucleotide variant,Pathogenic,2,6
+single nucleotide variant,Pathogenic,2,7
+Duplication,Pathogenic,2,5
+Duplication,Pathogenic,2,7
+Deletion,Pathogenic,2,5
+single nucleotide variant,Pathogenic,3,8
+single nucleotide variant,Likely pathogenic,3,9
+Deletion,Pathogenic,3,10
+Duplication,Likely pathogenic,3,8
+Deletion,Pathogenic,3,11
+Microsatellite,Pathogenic,3,9
+Duplication,Pathogenic,3,10
+Deletion,Uncertain significance,4,4
+Duplication,Pathogenic,4,12
+single nucleotide variant,Uncertain significance,4,13
+Deletion,Pathogenic,4,5
+single nucleotide variant,Uncertain significance,4,14
+single nucleotide variant,Uncertain significance,4,12
+single nucleotide variant,Uncertain significance,4,15
+single nucleotide variant,Uncertain significance,4,16
+single nucleotide variant,Uncertain significance,4,17
+single nucleotide variant,Uncertain significance,1,18
+single nucleotide variant,Uncertain significance,1,19
+single nucleotide variant,Likely pathogenic,1,20
+single nucleotide variant,Uncertain significance,1,21
+Indel,Uncertain significance,1,19
+single nucleotide variant,Uncertain significance,5,22
+single nucleotide variant,Uncertain significance,5,23
+single nucleotide variant,Uncertain significance,5,24
+single nucleotide variant,Uncertain significance,5,25
+single nucleotide variant,Uncertain significance,5,26
+single nucleotide variant,Pathogenic,1,10
+single nucleotide variant,Pathogenic,4,5
+single nucleotide variant,Pathogenic,2,12
+single nucleotide variant,Pathogenic,1,4
+Deletion,Pathogenic,2,4
+single nucleotide variant,Likely pathogenic,1,26
+single nucleotide variant,Pathogenic,5,21
+single nucleotide variant,Pathogenic,2,27
