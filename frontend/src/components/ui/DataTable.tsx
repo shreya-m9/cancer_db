@@ -6,7 +6,7 @@ export interface Column<T> {
   header: string;
   /** What to show in the cell. */
   render: (row: T) => ReactNode;
-  /** Right-aligns the column with lined-up digits. */
+  /** Lines up the column's digits (every column is left-aligned with its header). */
   numeric?: boolean;
 }
 
@@ -52,7 +52,7 @@ export function DataTable<T>({ columns, rows, rowKey, maxHeight = 360, onReachEn
         </table>
         {onReachEnd && <div ref={bottomRef} aria-hidden="true" />}
       </div>
-      {total !== undefined && (
+      {total !== undefined && (rows.length < total || isLoadingMore) && (
         <div className={styles.footer}>
           <span className="tabular">Showing {rows.length} of {total}</span>
           {isLoadingMore && <span>Loading more…</span>}

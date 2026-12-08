@@ -41,12 +41,15 @@
   color: var(--text-primary);
 }
 
+/* Destructive, but quiet at rest: red only when the pointer or focus is on it */
 .danger {
   background: transparent;
-  color: var(--critical);
+  color: var(--text-secondary);
 }
-.danger:hover:not(:disabled) {
+.danger:hover:not(:disabled),
+.danger:focus-visible {
   background: var(--critical-wash);
+  color: var(--critical);
 }
 
 /* Square, icon-only */

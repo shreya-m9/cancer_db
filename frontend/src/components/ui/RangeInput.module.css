@@ -12,6 +12,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
+  color: var(--text-primary);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
@@ -20,8 +21,8 @@
 }
 
 .set {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+  border-color: var(--highlight-border);
+  background: var(--highlight-wash);
 }
 
 .dash {

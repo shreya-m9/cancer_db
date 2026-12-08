@@ -9,12 +9,17 @@
   gap: var(--space-2);
   width: 100%;
   height: 34px;
-  padding: 0 var(--space-2) 0 var(--space-3);
+  padding: 0 var(--space-3);  /* the chevron sits 12px in from the edge, matching the text */
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
+  color: var(--text-primary);
   font-size: var(--text-sm);
   text-align: left;
+}
+.trigger svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
 }
 .trigger:hover {
   background: var(--surface-sunken);
@@ -22,11 +27,11 @@
 
 /* Highlight a filter that's narrowing the data */
 .active {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+  border-color: var(--highlight-border);
+  background: var(--highlight-wash);
 }
 .active:hover {
-  background: var(--accent-wash);
+  background: var(--highlight-wash);
 }
 
 .summary {
@@ -46,7 +51,8 @@
   min-width: max(100%, 220px);
   max-width: 320px;
   padding: var(--space-2);
-  background: var(--surface);
+  color: var(--text-primary);
+  background: var(--surface-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-popover);
@@ -60,11 +66,12 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
+  color: var(--text-primary);
   font-size: var(--text-sm);
 }
 
 .list {
-  max-height: 240px;
+  max-height: 288px; /* 9 options without scrolling */
   overflow-y: auto;
   margin: 0;
   padding: 0;
@@ -72,12 +79,14 @@
 }
 
 .option {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   padding: 6px var(--space-2);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
+  color: var(--text-primary);
   cursor: pointer;
 }
 .option:hover {
@@ -112,4 +121,24 @@
   padding: var(--space-2);
   font-size: var(--text-sm);
   color: var(--text-secondary);
+}
+
+/* Single choice (Select): each option is a full-width button row; a check marks the chosen one */
+.single {
+  width: 100%;
+  justify-content: space-between;
+  border: none;
+  background: none;
+  text-align: left;
+}
+.single svg {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+.single:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.selected {
+  font-weight: 600;
 }

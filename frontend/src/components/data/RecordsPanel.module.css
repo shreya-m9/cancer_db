@@ -1,0 +1,6 @@
+/* The gene-links tab's two chip filters, side by side, wrapping when the panel is narrow */
+.geneFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}

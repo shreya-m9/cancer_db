@@ -1,6 +1,6 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Metric } from '../../../charts/chartConfig';
-import { formatMetric } from '../../../charts/format';
+import { formatMetric, valueAxis } from '../../../charts/format';
 import type { ChartPoint } from '../../../hooks/useChartData';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { ChartTooltip } from './ChartTooltip';
@@ -16,7 +16,7 @@ export function LineChartView({ points, metric }: { points: ChartPoint[]; metric
         <CartesianGrid vertical={false} stroke={c.grid} />
         <XAxis dataKey="label" tick={tick} axisLine={{ stroke: c.axis }} tickLine={false} />
         <YAxis tick={tick} axisLine={false} tickLine={false} width={48}
-          tickFormatter={(v: number) => formatMetric(metric, v)} allowDecimals={metric !== 'cases' && metric !== 'patients'} />
+          tickFormatter={(v: number) => formatMetric(metric, v)} {...valueAxis(metric)} />
         <Tooltip cursor={{ stroke: c.axis }}
           content={({ payload }) => <ChartTooltip point={payload?.[0]?.payload as ChartPoint | undefined} metric={metric} />} />
         <Line dataKey="value" stroke={c.series[0]} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"

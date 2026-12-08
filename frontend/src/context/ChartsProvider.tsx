@@ -3,7 +3,7 @@ import { defaultCharts, type ChartConfig } from '../charts/chartConfig';
 import { ChartsContext, type ChartsContextValue } from './chartsContext';
 
 // Bump the version if ChartConfig changes shape, so old saved layouts are ignored instead of breaking.
-const STORAGE_KEY = 'cancer-db.charts.v2'; // v2: 'pie' became 'share'
+const STORAGE_KEY = 'cancer-db.charts.v4'; // v2: 'pie' became 'share'; v3: new starters; v4: chart type follows the statistic
 
 function loadCharts(): ChartConfig[] {
   try {

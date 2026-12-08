@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 const TOKENS = {
   series: ['--series-1', '--series-2', '--series-3', '--series-4', '--series-5', '--series-6', '--series-7', '--series-8'],
   surface: '--surface',
+  labelDark: '--chart-label-dark',
   grid: '--chart-grid',
   axis: '--chart-axis',
   textPrimary: '--text-primary',
@@ -15,6 +16,7 @@ function read() {
   return {
     series: TOKENS.series.map(get),
     surface: get(TOKENS.surface),
+    labelDark: get(TOKENS.labelDark),
     grid: get(TOKENS.grid),
     axis: get(TOKENS.axis),
     textPrimary: get(TOKENS.textPrimary),

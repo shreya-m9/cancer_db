@@ -9,6 +9,19 @@
   color: var(--text-secondary);
 }
 
+.strong {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--text-primary);
+  color: var(--text-primary);
+}
+
+.medium {
+  background: transparent;
+  outline: 1px dashed var(--border-strong);
+  outline-offset: -1px;
+  color: var(--text-primary);
+}
+
 .critical {
   background: var(--critical-wash);
   color: var(--critical);

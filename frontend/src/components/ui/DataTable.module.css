@@ -39,7 +39,6 @@
 }
 
 .numeric {
-  text-align: right !important;
   font-variant-numeric: tabular-nums;
 }
 

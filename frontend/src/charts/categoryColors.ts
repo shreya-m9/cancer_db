@@ -1,4 +1,5 @@
 import type { GroupBy, Lookups } from '../api/types';
+import { displayValue } from './labels';
 
 // Must match the labels the backend gives aqi_level groups (app/repositories/stats_repo.py).
 const AQI_LEVELS = ['High (AQI > 100)', 'Low (AQI <= 100)'];
@@ -9,10 +10,10 @@ const AQI_LEVELS = ['High (AQI > 100)', 'Low (AQI <= 100)'];
  * changing filters never repaints the parts that remain.
  */
 export function categoryOrder(groupBy: GroupBy, lookups: Lookups | undefined): string[] {
-  if (groupBy === 'aqi_level') return AQI_LEVELS;
+  if (groupBy === 'aqi_level') return AQI_LEVELS.map((l) => displayValue('aqi_level', l)); // matches chart labels
   if (!lookups) return [];
   switch (groupBy) {
-    case 'region': return lookups.regions;
+    case 'region': return lookups.regions.map((r) => displayValue('region', r)); // matches chart labels
     case 'cancer': return lookups.cancers;
     case 'sex': return lookups.sexes;
     case 'stage': return lookups.stages.map(String);

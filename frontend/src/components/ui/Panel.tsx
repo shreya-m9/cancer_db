@@ -2,29 +2,33 @@ import type { ReactNode } from 'react';
 import styles from './Panel.module.css';
 
 interface PanelProps {
-  title: ReactNode;
+  /** The card's title. Cards sit inside page sections, so it renders as an h3. */
+  title?: ReactNode;
   subtitle?: ReactNode;
+  /** Controls at the start of the title strip (e.g. tabs), before the title. */
+  lead?: ReactNode;
   /** Buttons shown at the top-right. */
   actions?: ReactNode;
-  /** Controls shown under the title (e.g. panel-specific filters). */
+  /** Controls shown under the title strip (e.g. panel-specific filters). */
   toolbar?: ReactNode;
   children: ReactNode;
   className?: string;
 }
 
-/** The card every dashboard section sits in: title row, optional toolbar, then content. */
-export function Panel({ title, subtitle, actions, toolbar, children, className }: PanelProps) {
+/** The card every dashboard block sits in: a tinted title strip, optional toolbar, then content. */
+export function Panel({ title, subtitle, lead, actions, toolbar, children, className }: PanelProps) {
   return (
-    <section className={[styles.panel, className].filter(Boolean).join(' ')}>
+    <div className={[styles.panel, className].filter(Boolean).join(' ')}>
       <header className={styles.header}>
+        {lead}
         <div className={styles.titles}>
-          <h2 className={styles.title}>{title}</h2>
+          {title && <h3 className={styles.title}>{title}</h3>}
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
         </div>
         {actions && <div className={styles.actions}>{actions}</div>}
       </header>
       {toolbar && <div className={styles.toolbar}>{toolbar}</div>}
       <div className={styles.body}>{children}</div>
-    </section>
+    </div>
   );
 }

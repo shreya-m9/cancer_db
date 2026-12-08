@@ -16,7 +16,7 @@
   color: var(--text-secondary);
 }
 
-/* Shared look for native inputs and selects */
+/* Shared look for native text and number inputs */
 .control {
   width: 100%;
   height: 34px;

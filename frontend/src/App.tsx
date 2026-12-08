@@ -1,27 +1,21 @@
 import { ChartsColumn } from './components/charts/ChartsColumn';
-import { CasesPanel } from './components/data/CasesPanel';
-import { GenesPanel } from './components/data/GenesPanel';
-import { ActiveFilters } from './components/filters/ActiveFilters';
+import { RecordsPanel } from './components/data/RecordsPanel';
 import { FilterMenu } from './components/filters/FilterMenu';
+import { ConnectionBanner } from './components/layout/ConnectionBanner';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { Header } from './components/layout/Header';
 
-/** The one-page dashboard: header (with filters), then data panels (left) and charts (right). */
+/** The one-page dashboard: header (with filters), then the charts, then the records behind them. */
 export default function App() {
   return (
     <DashboardLayout
       header={
-        <Header actions={<FilterMenu />}>
-          <ActiveFilters />
-        </Header>
+        <Header actions={<FilterMenu />} />
       }
-      left={
-        <>
-          <CasesPanel />
-          <GenesPanel />
-        </>
-      }
-      right={<ChartsColumn />}
-    />
+    >
+      <ConnectionBanner />
+      <ChartsColumn />
+      <RecordsPanel />
+    </DashboardLayout>
   );
 }

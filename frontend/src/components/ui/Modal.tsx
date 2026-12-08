@@ -17,11 +17,16 @@ interface ModalProps {
  */
 export function Modal({ open, title, onClose, children, footer }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // Start on the first field rather than the Close button.
+      bodyRef.current?.querySelector<HTMLElement>('input, select, textarea, button')?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
@@ -35,7 +40,7 @@ export function Modal({ open, title, onClose, children, footer }: ModalProps) {
             <h2 className={styles.title}>{title}</h2>
             <IconButton icon="close" label="Close" onClick={onClose} />
           </header>
-          <div className={styles.body}>{children}</div>
+          <div className={styles.body} ref={bodyRef}>{children}</div>
           {footer && <footer className={styles.footer}>{footer}</footer>}
         </div>
       )}

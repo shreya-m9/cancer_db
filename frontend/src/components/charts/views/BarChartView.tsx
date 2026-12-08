@@ -1,13 +1,13 @@
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Metric } from '../../../charts/chartConfig';
-import { formatMetric } from '../../../charts/format';
+import { formatMetric, valueAxis } from '../../../charts/format';
 import type { ChartPoint } from '../../../hooks/useChartData';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { ChartTooltip } from './ChartTooltip';
 
 const ROW_HEIGHT = 28;
-const LABEL_WIDTH = 160;
-const truncate = (s: string, n = 22) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const LABEL_WIDTH = 184;
+const truncate = (s: string, n = 26) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** Ranked horizontal bars: one series, so one color and no legend (the title names it). */
 export function BarChartView({ points, metric }: { points: ChartPoint[]; metric: Metric }) {
@@ -18,7 +18,7 @@ export function BarChartView({ points, metric }: { points: ChartPoint[]; metric:
     <ResponsiveContainer width="100%" height={points.length * ROW_HEIGHT + 36}>
       <BarChart data={points} layout="vertical" margin={{ top: 4, right: 56, bottom: 4, left: 0 }}>
         <CartesianGrid horizontal={false} stroke={c.grid} />
-        <XAxis type="number" tick={tick} axisLine={{ stroke: c.axis }} tickLine={false}
+        <XAxis type="number" tick={tick} axisLine={{ stroke: c.axis }} tickLine={false} {...valueAxis(metric)}
           tickFormatter={(v: number) => formatMetric(metric, v)} />
         <YAxis type="category" dataKey="label" width={LABEL_WIDTH} axisLine={{ stroke: c.axis }} tickLine={false} interval={0}
           // Drawn by hand so long names stay on one line (shortened; the tooltip shows the full name).
