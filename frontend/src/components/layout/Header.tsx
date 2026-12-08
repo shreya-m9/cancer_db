@@ -30,8 +30,8 @@ export function Header({ actions }: HeaderProps) {
         <div className={styles.brand}>
           <HelixMark />
           <div className={styles.titles}>
-            <h1 className={styles.title}>Cancer Risk Exploration Dashboard</h1>
-            <p className={styles.subtitle}>See how people’s patient and life history impact their cancer risk</p>
+            <h1 className={styles.title}>Cancer Case Exploration Dashboard</h1>
+            <p className={styles.subtitle}>See how people’s patient and life history impact their cancer cases</p>
           </div>
         </div>
         {actions && <div className={styles.actions}>{actions}</div>}
