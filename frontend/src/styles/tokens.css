@@ -1,0 +1,172 @@
+/*
+ * Design tokens: every color, size and font the app uses, in one place.
+ * Components reference these (var(--surface)), never raw hex, so a theme
+ * change happens here only. Dark mode swaps the values, not the components.
+ */
+:root {
+  color-scheme: light;
+
+  /*
+   * Palette: "field atlas". Deep petrol ink for the header band (place, water, maps),
+   * sage-tinted map-paper page, white cards with tinted heads. Pastels live only on
+   * surfaces and washes, never as text or chart marks.
+   *   petrol  = identity band + action (buttons, links, focus, selection)
+   *   apricot = "a filter is narrowing the data" (active filters, chips, counts)
+   *   sage    = the mark and the filter-group icons
+   */
+
+  /* Surfaces */
+  --page: #e8efed;            /* behind everything: sage-tinted map paper */
+  --surface: #ffffff;         /* panels, cards, charts */
+  --surface-head: #f3f7f5;    /* card title strips */
+  --surface-raised: #ffffff;  /* filter panel, popovers, modal, tooltips */
+  --surface-sunken: #eef4f3;  /* inputs, table headers, hover washes */
+  --border: rgba(21, 40, 46, 0.12);
+  --border-strong: #6f848b;   /* control outlines: 3.9:1 on surface, 3.5:1 on sunken */
+  --divider: #d6e1e3;         /* rules between groups and under section titles */
+
+  /* Header band */
+  --band: #163f4c;
+  --band-text: #ffffff;        /* 11.4:1 */
+  --band-text-2: #c3dade;      /* 7.8:1 */
+  --band-hover: #2b525e;
+  --band-line: rgba(255, 255, 255, 0.35);
+  --band-mark: #8fd1ae;        /* sage on band: 6.4:1 */
+  --chip-bg: #fbebdd;          /* active-filter chips on the band */
+  --chip-text: #15282e;        /* 13.1:1 */
+  --chip-label: #6b3a12;       /* 8.1:1 */
+  --count-bg: #f2b68a;         /* filter count on the band */
+  --count-text: #3b1c04;       /* 8.7:1 */
+
+  /* Text */
+  --text-primary: #15282e;
+  --text-secondary: #4e636a;
+  --text-on-accent: #ffffff;
+
+  /* Interactive accent: petrol blue */
+  --accent: #1f6f8b;
+  --accent-hover: #195c74;
+  --accent-wash: #e1eff4;
+  --focus-ring: 0 0 0 3px rgba(31, 111, 139, 0.35);
+
+  /* Active-filter highlight: warm apricot */
+  --highlight: #9a4f12;
+  --highlight-wash: #fbebdd;
+  --highlight-border: #b06a2e; /* 4.2:1 on surface, 3.6:1 on its wash */
+
+  /* Identity tint: sage */
+  --sage: #2f6b4f;
+  --sage-wash: #e3f2ea;
+
+  /* Status (reserved: never used as a chart series color) */
+  --critical: #b42318;
+  --critical-wash: #fce8e6;
+  --warning-text: #8a5a00;
+  --warning-wash: #fbf0d6;
+
+  /* Chart chrome */
+  --chart-grid: #e3ebee;
+  --chart-axis: #b5c3c8;
+  --chart-label-dark: #15282e; /* % labels on light series fills */
+
+  /* Categorical series, in fixed order. Validated (dataviz validate_palette):
+     lightness band, chroma floor, protan/deutan separation, 3:1 on surface.
+     Slot 1 is a cobalt kept apart from the petrol action color. */
+  --series-1: #2f5fae;
+  --series-2: #bf437b;
+  --series-3: #3a9cc4;
+  --series-4: #cb7f30;
+  --series-5: #8a3f8c;
+  --series-6: #a88a1a;
+  --series-7: #6a4fc0;
+  --series-8: #23805f;
+
+  /* Type */
+  --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Zilla Slab', Rockwell, Georgia, serif; /* titles only */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-card: 1.1875rem;    /* card titles (19px slab) */
+  --text-section: 1.375rem;  /* section titles: Charts, Records (22px slab) */
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+
+  /* Space (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-popover: 0 8px 24px rgba(21, 40, 46, 0.12), 0 2px 6px rgba(21, 40, 46, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --page: #0b1215;
+    --surface: #141f24;
+    --surface-head: #18252a;
+    --surface-raised: #1b2a30;
+    --surface-sunken: #1c2b31;
+    --border: rgba(230, 238, 240, 0.1);
+    --border-strong: #647d85;
+    --divider: #24343a;
+
+    --band: #0f2a33;
+    --band-text: #e6eef0;
+    --band-text-2: #a9c3c9;
+    --band-hover: #1d3c47;
+    --band-line: rgba(230, 238, 240, 0.28);
+    --band-mark: #8fd1ae;
+    --chip-bg: #4a3a30;          /* apricot-tinted, so chips still mean "a filter is on" */
+    --chip-text: #f6ece4;
+    --chip-label: #f2b68a;
+    --count-bg: #f2b68a;
+    --count-text: #3b1c04;
+
+    --text-primary: #e6eef0;
+    --text-secondary: #9db0b6;
+    --text-on-accent: #0e1518;
+
+    --accent: #7cc3da;
+    --accent-hover: #9ad2e4;
+    --accent-wash: rgba(124, 195, 218, 0.14);
+    --focus-ring: 0 0 0 3px rgba(124, 195, 218, 0.4);
+
+    --highlight: #f2b68a;
+    --highlight-wash: rgba(242, 182, 138, 0.12);
+    --highlight-border: #c98a5c;
+
+    --sage: #8fd1ae;
+    --sage-wash: rgba(143, 209, 174, 0.12);
+
+    --critical: #f28b82;
+    --critical-wash: rgba(242, 139, 130, 0.14);
+    --warning-text: #f2c35b;
+    --warning-wash: rgba(242, 195, 91, 0.12);
+
+    --chart-grid: #24343a;
+    --chart-axis: #3c5058;
+    --chart-label-dark: #0e1518;
+
+    --series-1: #5085db;
+    --series-2: #e15c96;
+    --series-3: #3ca5cf;
+    --series-4: #d68631;
+    --series-5: #b563b7;
+    --series-6: #b89824;
+    --series-7: #8b70eb;
+    --series-8: #42a07c;
+
+    --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+}

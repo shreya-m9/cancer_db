@@ -47,6 +47,8 @@ export async function apiGet<T>(path: string, params: Params = {}, signal?: Abor
     } catch {
       /* body wasn't JSON; keep the status text */
     }
+    // Keep the technical detail for developers; the page shows a plain-language message.
+    console.error(`GET /api${path} failed: ${message}`);
     throw new ApiError(res.status, message);
   }
   return res.json() as Promise<T>;

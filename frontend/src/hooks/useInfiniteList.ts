@@ -29,6 +29,7 @@ export function useInfiniteList<T>(name: string, path: string, params: Params, b
     total: pages[0]?.total ?? 0,
     isPending: query.isPending,
     error: query.error,
+    refetch: () => void query.refetch(),
     hasMore: query.hasNextPage,
     isLoadingMore: query.isFetchingNextPage,
     loadMore: () => {

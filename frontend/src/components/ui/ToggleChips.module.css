@@ -1,0 +1,45 @@
+/* Labelled variant: matches Field's label-above-control layout */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.chip:hover {
+  background: var(--surface-sunken);
+}
+
+/* On = this value is narrowing the data: the active-filter highlight */
+.on {
+  border-color: var(--highlight-border);
+  background: var(--highlight-wash);
+  color: var(--highlight);
+}
+.on:hover {
+  background: var(--highlight-wash);
+}
